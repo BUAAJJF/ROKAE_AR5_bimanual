@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="rokae_ar5_bimanual">
+  <group name="left_arm">
+    <chain base_link="left_arm_base" tip_link="left_tcp"/>
+  </group>
+  <group name="right_arm">
+    <chain base_link="right_arm_base" tip_link="right_tcp"/>
+  </group>
+  <group name="dual_arms">
+    <group name="left_arm"/>
+    <group name="right_arm"/>
+  </group>
+  <group_state name="home" group="left_arm">
+    <joint name="left_joint_1" value="0.461080"/>
+    <joint name="left_joint_2" value="0.911790"/>
+    <joint name="left_joint_3" value="0.045620"/>
+    <joint name="left_joint_4" value="1.764460"/>
+    <joint name="left_joint_5" value="1.575780"/>
+    <joint name="left_joint_6" value="0.031550"/>
+    <joint name="left_joint_7" value="-0.901270"/>
+  </group_state>
+  <group_state name="home" group="right_arm">
+    <joint name="right_joint_1" value="-0.461080"/>
+    <joint name="right_joint_2" value="0.911790"/>
+    <joint name="right_joint_3" value="-0.045620"/>
+    <joint name="right_joint_4" value="1.764460"/>
+    <joint name="right_joint_5" value="-1.575780"/>
+    <joint name="right_joint_6" value="0.031550"/>
+    <joint name="right_joint_7" value="0.901270"/>
+  </group_state>
+  <group_state name="home" group="dual_arms">
+    <joint name="left_joint_1" value="0.461080"/>
+    <joint name="left_joint_2" value="0.911790"/>
+    <joint name="left_joint_3" value="0.045620"/>
+    <joint name="left_joint_4" value="1.764460"/>
+    <joint name="left_joint_5" value="1.575780"/>
+    <joint name="left_joint_6" value="0.031550"/>
+    <joint name="left_joint_7" value="-0.901270"/>
+    <joint name="right_joint_1" value="-0.461080"/>
+    <joint name="right_joint_2" value="0.911790"/>
+    <joint name="right_joint_3" value="-0.045620"/>
+    <joint name="right_joint_4" value="1.764460"/>
+    <joint name="right_joint_5" value="-1.575780"/>
+    <joint name="right_joint_6" value="0.031550"/>
+    <joint name="right_joint_7" value="0.901270"/>
+  </group_state>
+  <group_state name="t_pose" group="dual_arms">
+    <joint name="left_joint_1" value="0.000000"/>
+    <joint name="left_joint_2" value="0.000000"/>
+    <joint name="left_joint_3" value="0.000000"/>
+    <joint name="left_joint_4" value="0.000000"/>
+    <joint name="left_joint_5" value="0.000000"/>
+    <joint name="left_joint_6" value="0.000000"/>
+    <joint name="left_joint_7" value="0.000000"/>
+    <joint name="right_joint_1" value="0.000000"/>
+    <joint name="right_joint_2" value="0.000000"/>
+    <joint name="right_joint_3" value="0.000000"/>
+    <joint name="right_joint_4" value="0.000000"/>
+    <joint name="right_joint_5" value="0.000000"/>
+    <joint name="right_joint_6" value="0.000000"/>
+    <joint name="right_joint_7" value="0.000000"/>
+  </group_state>
+  <virtual_joint name="world_joint" type="fixed" parent_frame="world" child_link="base_link"/>
+  <disable_collisions link1="left_arm_base" link2="left_link_1" reason="Adjacent"/>
+  <disable_collisions link1="left_arm_base" link2="left_link_2" reason="Never"/>
+  <disable_collisions link1="left_arm_base" link2="left_link_3" reason="Never"/>
+  <disable_collisions link1="left_arm_base" link2="left_link_4" reason="Never"/>
+  <disable_collisions link1="left_link_1" link2="left_link_2" reason="Adjacent"/>
+  <disable_collisions link1="left_link_1" link2="left_link_3" reason="Never"/>
+  <disable_collisions link1="left_link_1" link2="left_link_4" reason="Never"/>
+  <disable_collisions link1="left_link_1" link2="left_link_5" reason="Never"/>
+  <disable_collisions link1="left_link_1" link2="left_link_6" reason="Never"/>
+  <disable_collisions link1="left_link_1" link2="left_link_7" reason="Never"/>
+  <disable_collisions link1="left_link_2" link2="left_link_3" reason="Adjacent"/>
+  <disable_collisions link1="left_link_2" link2="left_link_4" reason="Never"/>
+  <disable_collisions link1="left_link_2" link2="left_link_5" reason="Never"/>
+  <disable_collisions link1="left_link_2" link2="left_link_6" reason="Never"/>
+  <disable_collisions link1="left_link_2" link2="left_link_7" reason="Never"/>
+  <disable_collisions link1="left_link_3" link2="left_link_4" reason="Adjacent"/>
+  <disable_collisions link1="left_link_3" link2="left_link_5" reason="Never"/>
+  <disable_collisions link1="left_link_3" link2="left_link_6" reason="Never"/>
+  <disable_collisions link1="left_link_3" link2="left_link_7" reason="Never"/>
+  <disable_collisions link1="left_link_4" link2="left_link_5" reason="Adjacent"/>
+  <disable_collisions link1="left_link_4" link2="left_link_6" reason="Never"/>
+  <disable_collisions link1="left_link_4" link2="left_link_7" reason="Never"/>
+  <disable_collisions link1="left_link_5" link2="left_link_6" reason="Adjacent"/>
+  <disable_collisions link1="left_link_6" link2="left_link_7" reason="Adjacent"/>
+  <disable_collisions link1="left_link_5" link2="left_link_7" reason="Never"/>
+  <disable_collisions link1="stand_pedestal" link2="left_arm_base" reason="Adjacent"/>
+  <disable_collisions link1="stand_pedestal" link2="left_link_1" reason="Never"/>
+  <disable_collisions link1="right_arm_base" link2="right_link_1" reason="Adjacent"/>
+  <disable_collisions link1="right_arm_base" link2="right_link_2" reason="Never"/>
+  <disable_collisions link1="right_arm_base" link2="right_link_3" reason="Never"/>
+  <disable_collisions link1="right_arm_base" link2="right_link_4" reason="Never"/>
+  <disable_collisions link1="right_link_1" link2="right_link_2" reason="Adjacent"/>
+  <disable_collisions link1="right_link_1" link2="right_link_3" reason="Never"/>
+  <disable_collisions link1="right_link_1" link2="right_link_4" reason="Never"/>
+  <disable_collisions link1="right_link_1" link2="right_link_5" reason="Never"/>
+  <disable_collisions link1="right_link_1" link2="right_link_6" reason="Never"/>
+  <disable_collisions link1="right_link_1" link2="right_link_7" reason="Never"/>
+  <disable_collisions link1="right_link_2" link2="right_link_3" reason="Adjacent"/>
+  <disable_collisions link1="right_link_2" link2="right_link_4" reason="Never"/>
+  <disable_collisions link1="right_link_2" link2="right_link_5" reason="Never"/>
+  <disable_collisions link1="right_link_2" link2="right_link_6" reason="Never"/>
+  <disable_collisions link1="right_link_2" link2="right_link_7" reason="Never"/>
+  <disable_collisions link1="right_link_3" link2="right_link_4" reason="Adjacent"/>
+  <disable_collisions link1="right_link_3" link2="right_link_5" reason="Never"/>
+  <disable_collisions link1="right_link_3" link2="right_link_6" reason="Never"/>
+  <disable_collisions link1="right_link_3" link2="right_link_7" reason="Never"/>
+  <disable_collisions link1="right_link_4" link2="right_link_5" reason="Adjacent"/>
+  <disable_collisions link1="right_link_4" link2="right_link_6" reason="Never"/>
+  <disable_collisions link1="right_link_4" link2="right_link_7" reason="Never"/>
+  <disable_collisions link1="right_link_5" link2="right_link_6" reason="Adjacent"/>
+  <disable_collisions link1="right_link_6" link2="right_link_7" reason="Adjacent"/>
+  <disable_collisions link1="right_link_5" link2="right_link_7" reason="Never"/>
+  <disable_collisions link1="stand_pedestal" link2="right_arm_base" reason="Adjacent"/>
+  <disable_collisions link1="stand_pedestal" link2="right_link_1" reason="Never"/>
+</robot>

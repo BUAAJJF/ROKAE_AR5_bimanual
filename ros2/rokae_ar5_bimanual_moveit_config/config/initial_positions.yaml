@@ -1,0 +1,15 @@
+initial_positions:
+  left_joint_1: 0.46108
+  left_joint_2: 0.91179
+  left_joint_3: 0.04562
+  left_joint_4: 1.76446
+  left_joint_5: 1.57578
+  left_joint_6: 0.03155
+  left_joint_7: -0.90127
+  right_joint_1: -0.46108
+  right_joint_2: 0.91179
+  right_joint_3: -0.04562
+  right_joint_4: 1.76446
+  right_joint_5: -1.57578
+  right_joint_6: 0.03155
+  right_joint_7: 0.90127

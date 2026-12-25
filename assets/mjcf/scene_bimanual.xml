@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<mujoco model="rokae_ar5_bimanual_scene">
+  <include file="rokae_ar5_bimanual.xml"/>
+  <statistic center="0.25 0.0 1.05" extent="1.6"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.35 0.35 0.38" specular="0.15 0.15 0.15"/>
+    <rgba haze="0.18 0.22 0.28 1"/>
+    <global azimuth="135" elevation="-18" offwidth="1280" offheight="960"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.88 0.91 0.95" rgb2="0.48 0.56 0.66" width="512" height="512"/>
+    <texture name="floor_tex" type="2d" builtin="checker" rgb1="0.82 0.83 0.85" rgb2="0.72 0.74 0.76" width="512" height="512" mark="edge" markrgb="0.58 0.60 0.63"/>
+    <material name="floor_mat" texture="floor_tex" texrepeat="6 6" texuniform="true" reflectance="0.08"/>
+    <material name="table_top_mat" rgba="0.55 0.42 0.30 1.0" specular="0.2" shininess="0.15"/>
+    <material name="table_leg_mat" rgba="0.25 0.26 0.28 1.0" specular="0.3" shininess="0.25"/>
+  </asset>
+  <worldbody>
+    <light pos="2.0 -1.5 3.2" dir="-0.5 0.35 -0.8" diffuse="0.9 0.9 0.88" castshadow="true"/>
+    <light pos="-2.0 1.5 2.6" dir="0.6 -0.4 -0.7" diffuse="0.45 0.48 0.52" castshadow="false"/>
+    <geom name="floor" type="plane" size="5 5 0.05" material="floor_mat" contype="1" conaffinity="1"/>
+    <body name="front_table" pos="0.58 0 0">
+      <geom name="table_top" type="box" pos="0 0 0.73" size="0.35 0.6 0.02" material="table_top_mat" contype="1" conaffinity="1"/>
+      <geom name="table_leg_fl" type="box" pos="0.31 0.56 0.355" size="0.025 0.025 0.355" material="table_leg_mat"/>
+      <geom name="table_leg_fr" type="box" pos="0.31 -0.56 0.355" size="0.025 0.025 0.355" material="table_leg_mat"/>
+      <geom name="table_leg_bl" type="box" pos="-0.31 0.56 0.355" size="0.025 0.025 0.355" material="table_leg_mat"/>
+      <geom name="table_leg_br" type="box" pos="-0.31 -0.56 0.355" size="0.025 0.025 0.355" material="table_leg_mat"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,73 @@
+default_velocity_scaling_factor: 0.2
+default_acceleration_scaling_factor: 0.2
+joint_limits:
+  left_joint_1:
+    has_velocity_limits: true
+    max_velocity: 3.054326
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  left_joint_2:
+    has_velocity_limits: true
+    max_velocity: 3.054326
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  left_joint_3:
+    has_velocity_limits: true
+    max_velocity: 4.712389
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  left_joint_4:
+    has_velocity_limits: true
+    max_velocity: 5.235988
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  left_joint_5:
+    has_velocity_limits: true
+    max_velocity: 4.18879
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  left_joint_6:
+    has_velocity_limits: true
+    max_velocity: 4.18879
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  left_joint_7:
+    has_velocity_limits: true
+    max_velocity: 4.18879
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  right_joint_1:
+    has_velocity_limits: true
+    max_velocity: 3.054326
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  right_joint_2:
+    has_velocity_limits: true
+    max_velocity: 3.054326
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  right_joint_3:
+    has_velocity_limits: true
+    max_velocity: 4.712389
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  right_joint_4:
+    has_velocity_limits: true
+    max_velocity: 5.235988
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  right_joint_5:
+    has_velocity_limits: true
+    max_velocity: 4.18879
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  right_joint_6:
+    has_velocity_limits: true
+    max_velocity: 4.18879
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  right_joint_7:
+    has_velocity_limits: true
+    max_velocity: 4.18879
+    has_acceleration_limits: false
+    max_acceleration: 0.0

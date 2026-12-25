@@ -1,0 +1,31 @@
+[project]
+name = "rokae_ar5_bimanual"
+version = "0.1.0"
+description = "ROKAE AR5 bimanual robot assets, ROS 2 Humble description/MoveIt config, and mjlab RL task"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "pyyaml",
+  "mujoco>=3.10",
+]
+
+[project.optional-dependencies]
+rl = ["mjlab>=1.5.0"]
+ik = ["mink>=1.0.0"]
+dev = ["pytest>=8.0", "trimesh>=4.0"]
+
+[project.scripts]
+rokae-ar5-train = "rokae_ar5_bimanual.train:main"
+rokae-ar5-play = "rokae_ar5_bimanual.play:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

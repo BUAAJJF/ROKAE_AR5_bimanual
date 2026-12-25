@@ -1,0 +1,70 @@
+# ROKAE AR5 Bimanual
+
+Unified asset pipeline, `mjlab` RL task (`RokaeAR5-BimanualReach`), and ROS 2 Humble description / MoveIt 2 packages for the dual-arm ROKAE AR5 (`AR5-5_07L-W4C4A2` + `AR5-5_07R-W4C4A2`) pedestal platform.
+
+## Directory Layout
+
+- `config/stand_params.yaml`: Single source of truth for stand geometry, arm mount transforms, sensor/TCP mounts, table dimensions, and keyframes.
+- `scripts/build_assets.py`: Regenerates stand meshes, MJCF models, URDFs, and ROS 2 assets from `config/stand_params.yaml`.
+- `scripts/preview_render.py`: Offscreen renderer producing preview PNGs in `assets/previews/`.
+- `assets/meshes/`: Upstream arm STLs (`AR5-5_07L-W4C4A2`, `AR5-5_07R-W4C4A2`) and generated stand STLs.
+- `assets/mjcf/`: `rokae_ar5_bimanual.xml`, `rokae_ar5_left.xml`, `rokae_ar5_right.xml`, `assets.xml`, `scene_bimanual.xml`.
+- `assets/urdf/`: Compiled URDFs and upstream reference xacro/SRDF files.
+- `src/rokae_ar5_bimanual/`: Python package exposing asset paths, `robot_cfg.py`, `tasks/bimanual_reach/`, `train.py`, and `play.py`.
+- `ros2/rokae_ar5_bimanual_description/`: URDF/xacro, RViz config, and `display.launch.py`.
+- `ros2/rokae_ar5_bimanual_moveit_config/`: SRDF, controllers, kinematics, limits, and `demo.launch.py`.
+- `tests/test_assets.py`: Asset invariants, FK parity, IK, and ROS 2 config audit suite.
+
+## Install
+
+```bash
+pip install -e .
+# With optional extras:
+pip install -e ".[rl,ik,dev]"
+```
+
+## Regenerate Assets
+
+Edit `config/stand_params.yaml`, then run:
+
+```bash
+python scripts/build_assets.py
+```
+
+## MuJoCo Preview
+
+```bash
+python -m mujoco.viewer --mjcf assets/mjcf/scene_bimanual.xml
+```
+
+## mjlab Training and Play
+
+```bash
+rokae-ar5-train RokaeAR5-BimanualReach --env.scene.num-envs 1024
+rokae-ar5-play RokaeAR5-BimanualReach
+```
+
+`RokaeAR5-BimanualReach` uses a 14-DOF `JointPositionActionCfg` (`use_default_offset=True`, `scale=0.35`, `decimation=10`, `timestep=0.002`) tracking local tabletop targets `[0.45, +0.20, 1.00]` (`left_tcp`) and `[0.45, -0.20, 1.00]` (`right_tcp`). Training logs locally to TensorBoard (`logger="tensorboard"`, `upload_model=False`).
+
+## ROS 2 Humble Build and Launch
+
+```bash
+source /opt/ros/humble/setup.bash
+mkdir -p ~/rokae_ws/src
+ln -s /home/yhh/rokae_ar5_bimanual/ros2/rokae_ar5_bimanual_description ~/rokae_ws/src/
+ln -s /home/yhh/rokae_ar5_bimanual/ros2/rokae_ar5_bimanual_moveit_config ~/rokae_ws/src/
+cd ~/rokae_ws && colcon build --symlink-install
+source ~/rokae_ws/install/setup.bash
+
+# RViz model preview:
+ros2 launch rokae_ar5_bimanual_description display.launch.py
+
+# MoveIt 2 demo with fake hardware:
+ros2 launch rokae_ar5_bimanual_moveit_config demo.launch.py use_fake_hardware:=true
+```
+
+## Tests
+
+```bash
+PYTHONPATH=/home/yhh/rokae_ar5_bimanual/src pytest tests/test_assets.py -v
+```

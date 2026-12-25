@@ -1,0 +1,77 @@
+# ROKAE AR5 bimanual stand and mount parameters (single source of truth).
+# Units: meters (m), radians (rad), kilograms (kg).
+# Edit any value and re-run:
+#   python scripts/build_assets.py
+
+robot_name: rokae_ar5_bimanual
+
+# World / base_link convention:
+#   +X: Front (manipulation workspace side)
+#   -X: Back  (cable exit side)
+#   +Y: Left
+#   -Y: Right
+#   +Z: Up (z = 0.0 is floor contact plane under caster wheels)
+
+arms:
+  left:
+    upstream_model: AR5-5_07L-W4C4A2
+    mount_xyz: [0.0, 0.12, 1.25]
+    # Rx(-pi/2): +Z_base -> +Y_world (Left), +X_base -> +X_world (Front), +Y_base -> -Z_world (Down)
+    mount_rpy: [-1.5707963267948966, 0.0, 0.0]
+  right:
+    upstream_model: AR5-5_07R-W4C4A2
+    mount_xyz: [0.0, -0.12, 1.25]
+    # Rx(+pi/2): +Z_base -> -Y_world (Right), +X_base -> +X_world (Front), +Y_base -> +Z_world (Up)
+    mount_rpy: [1.5707963267948966, 0.0, 0.0]
+
+stand:
+  shoulder_height: 1.25
+  shoulder_span: 0.24
+  caster_xy_offset: 0.28
+  caster_wheel_radius: 0.0375
+  caster_wheel_width: 0.028
+  xbase_plate_z_min: 0.075
+  xbase_plate_z_max: 0.095
+  xbase_disk_radius: 0.18
+  xbase_leg_width: 0.07
+  bell_z_min: 0.095
+  bell_z_max: 0.30
+  bell_bottom_radius: 0.14
+  column_radius: 0.075
+  column_z_min: 0.30
+  column_z_max: 1.10
+  neck_z_min: 1.10
+  neck_z_max: 1.25
+  neck_radius: 0.060
+  t_hub_radius: 0.057
+  xbase_mass: 18.0
+  column_mass: 20.0
+
+mounts:
+  # Bare flange tool center point relative to {left,right}_link_7
+  tcp_offset_xyz: [0.0, 0.0, 0.097]
+  tcp_offset_rpy: [0.0, 0.0, 0.0]
+  # Pre-reserved gripper / dexterous hand mount flange relative to {left,right}_link_7
+  eef_mount_xyz: [0.0, 0.0, 0.097]
+  eef_mount_rpy: [0.0, 0.0, 0.0]
+  # Pre-reserved wrist RGB-D camera mount relative to {left,right}_link_7
+  wrist_cam_mount_xyz: [0.0, 0.045, 0.075]
+  wrist_cam_mount_rpy: [0.0, 0.0, 0.0]
+  # Pre-reserved head / chest camera mount relative to stand_pedestal (pitched down 30 deg toward +X)
+  head_cam_mount_xyz: [0.06, 0.0, 1.37]
+  head_cam_mount_rpy: [0.0, 0.5235987755982988, 0.0]
+
+scene:
+  table_center_x: 0.58
+  table_center_y: 0.0
+  table_top_z: 0.75
+  table_size_x: 0.70
+  table_size_y: 1.20
+  table_thickness: 0.04
+
+keyframes:
+  home_target_left_xyz: [0.42, 0.22, 1.02]
+  home_target_right_xyz: [0.42, -0.22, 1.02]
+  # Photo pose approximates the uploaded hardware photo viewed from back (-X)
+  photo_pose_left: [-1.5708, 0.0, 0.0, 1.5708, 0.0, 1.0472, 0.0]
+  photo_pose_right: [1.5708, 0.0, 0.0, 0.0, 0.0, -0.15, 0.0]

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Testing & logs
+.pytest_cache/
+MUJOCO_LOG.TXT
+logs/
+runs/
+
+# Build & ROS 2
+build/
+dist/
+install/
+log/

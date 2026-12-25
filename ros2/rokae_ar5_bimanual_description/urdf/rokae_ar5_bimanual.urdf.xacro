@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rokae_ar5_bimanual">
+  <xacro:arg name="use_fake_hardware" default="true"/>
+  <xacro:arg name="left_robot_ip" default="192.168.0.160"/>
+  <xacro:arg name="right_robot_ip" default="192.168.0.161"/>
+  <xacro:arg name="local_ip" default="192.168.0.100"/>
+  <xacro:arg name="left_mount_xyz" default="0 0.12 1.25"/>
+  <xacro:arg name="left_mount_rpy" default="-1.5707963 0 0"/>
+  <xacro:arg name="right_mount_xyz" default="0 -0.12 1.25"/>
+  <xacro:arg name="right_mount_rpy" default="1.5707963 0 0"/>
+
+  <xacro:include filename="$(find rokae_ar5_bimanual_description)/urdf/stand_macro.xacro"/>
+  <xacro:include filename="$(find rokae_ar5_bimanual_description)/urdf/ar5_arm_macro.xacro"/>
+  <xacro:include filename="$(find rokae_ar5_bimanual_description)/urdf/rokae_ar5_bimanual.ros2_control.xacro"/>
+
+  <material name="rokae_shell"><color rgba="0.84 0.85 0.87 1.0"/></material>
+  <material name="rokae_dark"><color rgba="0.22 0.23 0.25 1.0"/></material>
+  <material name="stand_metal"><color rgba="0.64 0.66 0.68 1.0"/></material>
+  <link name="base_link"/>
+  <xacro:rokae_ar5_stand parent="base_link"/>
+  <xacro:rokae_ar5_left_arm parent="stand_pedestal" mount_xyz="$(arg left_mount_xyz)" mount_rpy="$(arg left_mount_rpy)"/>
+  <xacro:rokae_ar5_right_arm parent="stand_pedestal" mount_xyz="$(arg right_mount_xyz)" mount_rpy="$(arg right_mount_rpy)"/>
+  <xacro:rokae_ar5_bimanual_ros2_control
+    use_fake_hardware="$(arg use_fake_hardware)"
+    left_robot_ip="$(arg left_robot_ip)"
+    right_robot_ip="$(arg right_robot_ip)"
+    local_ip="$(arg local_ip)"/>
+</robot>

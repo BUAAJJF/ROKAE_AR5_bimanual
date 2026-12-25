@@ -21,10 +21,14 @@
   </default>
   <asset>
     <material name="rokae_shell" rgba="0.84 0.85 0.87 1.0" specular="0.35" shininess="0.3"/>
+    <material name="rokae_base_shell" rgba="0.78 0.79 0.81 1.0" specular="0.35" shininess="0.32"/>
     <material name="rokae_dark" rgba="0.20 0.21 0.23 1.0" specular="0.3" shininess="0.25"/>
     <material name="rokae_orange" rgba="0.90 0.34 0.16 1.0" specular="0.25" shininess="0.2"/>
-    <material name="stand_metal" rgba="0.64 0.66 0.68 1.0" specular="0.45" shininess="0.35"/>
-    <material name="caster_dark" rgba="0.18 0.19 0.20 1.0" specular="0.1" shininess="0.1"/>
+    <material name="stand_base_metal" rgba="0.76 0.76 0.74 1.0" specular="0.38" shininess="0.38"/>
+    <material name="stand_metal" rgba="0.70 0.70 0.69 1.0" specular="0.40" shininess="0.36"/>
+    <material name="stand_torso_metal" rgba="0.74 0.74 0.72 1.0" specular="0.42" shininess="0.40"/>
+    <material name="caster_dark" rgba="0.18 0.19 0.20 1.0" specular="0.15" shininess="0.18"/>
+    <mesh name="stand_casters_mesh" file="stand/stand_casters.stl" scale="1 1 1"/>
     <mesh name="stand_xbase_mesh" file="stand/stand_xbase.stl" scale="1 1 1"/>
     <mesh name="stand_column_mesh" file="stand/stand_column.stl" scale="1 1 1"/>
     <mesh name="stand_t_mount_mesh" file="stand/stand_t_mount.stl" scale="1 1 1"/>

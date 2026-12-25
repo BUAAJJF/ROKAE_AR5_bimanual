@@ -25,7 +25,6 @@ import xml.etree.ElementTree as ET
 import mujoco
 import numpy as np
 from scipy.spatial.transform import Rotation
-import trimesh
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -279,53 +278,92 @@ def _link_collision_primitives(clean_link: str) -> list[dict[str, Any]]:
 
 
 def _stand_collision_primitives(stand_cfg: dict[str, Any]) -> list[dict[str, Any]]:
-    span = float(stand_cfg["shoulder_span"])
+    """Collision primitives tightly fitted to the official Siemens NX STEP CAD stand."""
     c_off = float(stand_cfg["caster_xy_offset"])
-    plate_z = 0.5 * (float(stand_cfg["xbase_plate_z_min"]) + float(stand_cfg["xbase_plate_z_max"]))
-    plate_h = float(stand_cfg["xbase_plate_z_max"]) - float(stand_cfg["xbase_plate_z_min"])
-    bell_z_min = float(stand_cfg["bell_z_min"])
-    bell_z_max = float(stand_cfg["bell_z_max"])
-    col_z_max = float(stand_cfg["column_z_max"])
+    c_h = float(stand_cfg["caster_height"])
+    c_r = float(stand_cfg["caster_radius"])
+    p_z0 = float(stand_cfg["xbase_plate_z_min"])
+    p_z1 = float(stand_cfg["xbase_plate_z_max"])
+    p_zc = 0.5 * (p_z0 + p_z1)
+    p_hh = 0.5 * (p_z1 - p_z0)
+    toe_xy = float(stand_cfg["xbase_toe_xy"])
+    toe_r = float(stand_cfg["xbase_toe_radius"])
+    leg_w = float(stand_cfg["xbase_leg_width"])
+    deck_r = float(stand_cfg["deck_radius"])
+    deck_z0 = float(stand_cfg["deck_z_min"])
+    deck_z1 = float(stand_cfg["deck_z_max"])
+    cab_r = float(stand_cfg["cabinet_radius"])
+    cab_z0 = float(stand_cfg["cabinet_z_min"])
+    cab_z1 = float(stand_cfg["cabinet_z_max"])
+    bell_z0 = float(stand_cfg["bell_z_min"])
+    bell_z1 = float(stand_cfg["bell_z_max"])
+    col_r = float(stand_cfg["column_radius"])
+    col_z0 = float(stand_cfg["column_z_min"])
+    col_z1 = float(stand_cfg["column_z_max"])
+    neck_z0 = float(stand_cfg["neck_z_min"])
+    neck_z1 = float(stand_cfg["neck_z_max"])
+    crown_hw = float(stand_cfg["crown_half_width"])
+    crown_r = float(stand_cfg["crown_radius"])
     sh = float(stand_cfg["shoulder_height"])
-    half_leg_diag = math.hypot(c_off, c_off)
+    half_leg_diag = math.hypot(toe_xy, toe_xy)
 
     prims: list[dict[str, Any]] = [
         {
-            "name": "stand_base_disk_col",
+            "name": "stand_plate_hub_col",
             "type": "cylinder",
-            "pos": (0.0, 0.0, 0.5 * float(stand_cfg["xbase_plate_z_max"])),
-            "size": (float(stand_cfg["xbase_disk_radius"]), 0.5 * float(stand_cfg["xbase_plate_z_max"])),
+            "pos": (0.0, 0.0, p_zc),
+            "size": (float(stand_cfg["xbase_hub_radius"]), p_hh),
             "euler": (0.0, 0.0, 0.0),
+        },
+        {
+            "name": "stand_deck_col",
+            "type": "cylinder",
+            "pos": (0.0, 0.0, 0.5 * (deck_z0 + deck_z1)),
+            "size": (deck_r, 0.5 * (deck_z1 - deck_z0)),
+            "euler": (0.0, 0.0, 0.0),
+        },
+        {
+            "name": "stand_cabinet_col",
+            "type": "cylinder",
+            "fromto": (0.0, 0.0, cab_z0, 0.0, 0.0, cab_z1),
+            "radius": cab_r,
         },
         {
             "name": "stand_bell_lower_col",
             "type": "cylinder",
-            "fromto": (0.0, 0.0, bell_z_min, 0.0, 0.0, bell_z_min + 0.55 * (bell_z_max - bell_z_min)),
-            "radius": float(stand_cfg["bell_bottom_radius"]) * 0.96,
+            "fromto": (0.0, 0.0, bell_z0, 0.0, 0.0, bell_z0 + 0.55 * (bell_z1 - bell_z0)),
+            "radius": cab_r * 0.96,
         },
         {
             "name": "stand_bell_upper_col",
             "type": "cylinder",
-            "fromto": (0.0, 0.0, bell_z_min + 0.55 * (bell_z_max - bell_z_min), 0.0, 0.0, bell_z_max),
-            "radius": float(stand_cfg["bell_bottom_radius"]) * 0.72,
+            "fromto": (0.0, 0.0, bell_z0 + 0.55 * (bell_z1 - bell_z0), 0.0, 0.0, bell_z1),
+            "radius": cab_r * 0.72,
         },
         {
             "name": "stand_column_col",
             "type": "cylinder",
-            "fromto": (0.0, 0.0, bell_z_max, 0.0, 0.0, col_z_max),
-            "radius": float(stand_cfg["column_radius"]),
+            "fromto": (0.0, 0.0, col_z0, 0.0, 0.0, col_z1),
+            "radius": col_r,
         },
         {
-            "name": "stand_neck_col",
+            "name": "stand_neck_lower_col",
             "type": "cylinder",
-            "fromto": (0.0, 0.0, col_z_max, 0.0, 0.0, sh),
-            "radius": float(stand_cfg["neck_radius"]),
+            "fromto": (0.0, 0.0, neck_z0, 0.0, 0.0, neck_z0 + 0.08),
+            "radius": col_r * 0.95,
         },
         {
-            "name": "stand_t_hub_col",
+            "name": "stand_neck_upper_col",
+            "type": "box",
+            "pos": (0.0, 0.0, 0.5 * (neck_z0 + 0.08 + neck_z1)),
+            "size": (0.050, crown_hw, 0.5 * (neck_z1 - (neck_z0 + 0.08))),
+            "euler": (0.0, 0.0, 0.0),
+        },
+        {
+            "name": "stand_crown_col",
             "type": "cylinder",
-            "fromto": (0.0, -0.5 * span, sh, 0.0, 0.5 * span, sh),
-            "radius": float(stand_cfg["t_hub_radius"]),
+            "fromto": (0.0, -crown_hw, sh, 0.0, crown_hw, sh),
+            "radius": crown_r,
         },
     ]
     for sx in (-1.0, 1.0):
@@ -336,151 +374,41 @@ def _stand_collision_primitives(stand_cfg: dict[str, Any]) -> list[dict[str, Any
                 {
                     "name": f"stand_leg_{tag}_col",
                     "type": "box",
-                    "pos": (0.5 * sx * c_off, 0.5 * sy * c_off, plate_z),
-                    "size": (0.5 * half_leg_diag, 0.5 * float(stand_cfg["xbase_leg_width"]), 0.5 * plate_h),
+                    "pos": (0.5 * sx * toe_xy, 0.5 * sy * toe_xy, p_zc),
+                    "size": (0.5 * half_leg_diag, 0.5 * leg_w, p_hh),
                     "euler": (0.0, 0.0, yaw),
+                }
+            )
+            prims.append(
+                {
+                    "name": f"stand_toe_{tag}_col",
+                    "type": "cylinder",
+                    "pos": (sx * toe_xy, sy * toe_xy, p_zc),
+                    "size": (toe_r, p_hh),
+                    "euler": (0.0, 0.0, 0.0),
                 }
             )
             prims.append(
                 {
                     "name": f"stand_caster_{tag}_col",
                     "type": "cylinder",
-                    "pos": (sx * c_off, sy * c_off, float(stand_cfg["caster_wheel_radius"])),
-                    "size": (float(stand_cfg["caster_wheel_radius"]), 0.5 * float(stand_cfg["caster_wheel_width"])),
-                    "euler": (math.pi / 2.0, 0.0, 0.0),
+                    "pos": (sx * c_off, sy * c_off, 0.5 * c_h),
+                    "size": (c_r, 0.5 * c_h),
+                    "euler": (0.0, 0.0, 0.0),
                 }
             )
     return prims
 
 
-def generate_stand_meshes(stand_cfg: dict[str, Any]) -> None:
-    """Create watertight procedural stand STLs in meters matching the physical photo."""
-    STAND_MESH_DIR.mkdir(parents=True, exist_ok=True)
-    c_off = float(stand_cfg["caster_xy_offset"])
-    w_r = float(stand_cfg["caster_wheel_radius"])
-    w_w = float(stand_cfg["caster_wheel_width"])
-    z0 = float(stand_cfg["xbase_plate_z_min"])
-    z1 = float(stand_cfg["xbase_plate_z_max"])
-    plate_h = z1 - z0
-    plate_zc = 0.5 * (z0 + z1)
-    disk_r = float(stand_cfg["xbase_disk_radius"])
-    leg_w = float(stand_cfg["xbase_leg_width"])
-    bell_z0 = float(stand_cfg["bell_z_min"])
-    bell_z1 = float(stand_cfg["bell_z_max"])
-    bell_r0 = float(stand_cfg["bell_bottom_radius"])
-    col_r = float(stand_cfg["column_radius"])
-    col_z0 = float(stand_cfg["column_z_min"])
-    col_z1 = float(stand_cfg["column_z_max"])
-    neck_z0 = float(stand_cfg["neck_z_min"])
-    neck_z1 = float(stand_cfg["neck_z_max"])
-    neck_r = float(stand_cfg["neck_radius"])
-    hub_r = float(stand_cfg["t_hub_radius"])
-    span = float(stand_cfg["shoulder_span"])
-
-    # 1. stand_xbase.stl: central circular flange disk + 4 tapered X-legs + caster housings + wheels
-    xbase_parts: list[trimesh.Trimesh] = []
-    center_disk = trimesh.creation.cylinder(radius=disk_r, height=plate_h, sections=64)
-    center_disk.apply_translation([0.0, 0.0, plate_zc])
-    xbase_parts.append(center_disk)
-
-    # Raised bolt ring matching photo flange
-    bolt_ring = trimesh.creation.cylinder(radius=disk_r * 0.78, height=0.008, sections=64)
-    bolt_ring.apply_translation([0.0, 0.0, z1 + 0.004])
-    xbase_parts.append(bolt_ring)
-
-    leg_len = math.hypot(c_off, c_off) + 0.02
-    for sx in (-1.0, 1.0):
-        for sy in (-1.0, 1.0):
-            yaw = math.atan2(sy, sx)
-            # Swept trapezoidal leg extruded along Z
-            leg_poly = trimesh.creation.box(extents=[leg_len, leg_w, plate_h])
-            leg_poly.apply_transform(trimesh.transformations.rotation_matrix(yaw, [0, 0, 1]))
-            leg_poly.apply_translation([0.5 * sx * c_off, 0.5 * sy * c_off, plate_zc])
-            xbase_parts.append(leg_poly)
-
-            # Rounded foot tip cap
-            tip = trimesh.creation.cylinder(radius=0.5 * leg_w, height=plate_h, sections=32)
-            tip.apply_translation([sx * c_off, sy * c_off, plate_zc])
-            xbase_parts.append(tip)
-
-            # Caster mounting fork housing
-            fork = trimesh.creation.cylinder(radius=0.024, height=z0 - w_r * 0.85, sections=24)
-            fork.apply_translation([sx * c_off, sy * c_off, 0.5 * (z0 + w_r * 0.85)])
-            xbase_parts.append(fork)
-
-            # Caster wheel touching z = 0
-            wheel = trimesh.creation.cylinder(radius=w_r, height=w_w, sections=32)
-            wheel.apply_transform(trimesh.transformations.rotation_matrix(math.pi / 2.0, [1, 0, 0]))
-            wheel.apply_translation([sx * c_off, sy * c_off, w_r])
-            xbase_parts.append(wheel)
-
-    xbase_mesh = trimesh.util.concatenate(xbase_parts)
-    xbase_mesh.process(validate=True)
-    xbase_mesh.export(STAND_MESH_DIR / "stand_xbase.stl")
-
-    # 2. stand_column.stl: lower conical bell housing + flange collar + vertical cylindrical column
-    col_parts: list[trimesh.Trimesh] = []
-    # Smooth revolved bell + column profile matching photo
-    profile = np.array(
-        [
-            [0.0, bell_z0],
-            [bell_r0, bell_z0],
-            [bell_r0, bell_z0 + 0.045],
-            [bell_r0 * 0.90, bell_z0 + 0.115],
-            [col_r * 1.15, bell_z1 - 0.025],
-            [col_r * 1.04, bell_z1],
-            [col_r, bell_z1 + 0.005],
-            [col_r, col_z1 - 0.015],
-            [col_r * 1.06, col_z1 - 0.015],
-            [col_r * 1.06, col_z1],
-            [0.0, col_z1],
-        ],
-        dtype=np.float64,
-    )
-    bell_col = trimesh.creation.revolve(profile, sections=64)
-    col_parts.append(bell_col)
-
-    column_mesh = trimesh.util.concatenate(col_parts)
-    column_mesh.process(validate=True)
-    column_mesh.export(STAND_MESH_DIR / "stand_column.stl")
-
-    # 3. stand_t_mount.stl: upper tapered neck + horizontal coaxial T-hub flush at y=+-span/2
-    t_parts: list[trimesh.Trimesh] = []
-    neck_profile = np.array(
-        [
-            [0.0, neck_z0],
-            [col_r * 0.96, neck_z0],
-            [col_r * 0.92, neck_z0 + 0.04],
-            [neck_r, neck_z0 + 0.08],
-            [neck_r, neck_z1],
-            [0.0, neck_z1],
-        ],
-        dtype=np.float64,
-    )
-    neck = trimesh.creation.revolve(neck_profile, sections=48)
-    t_parts.append(neck)
-
-    # Rounded top cap over coaxial hub intersection
-    top_cap = trimesh.creation.icosphere(subdivisions=3, radius=neck_r)
-    top_cap.apply_translation([0.0, 0.0, neck_z1])
-    t_parts.append(top_cap)
-
-    # Horizontal coaxial cylinder ending flush at y = +-span/2
-    hub = trimesh.creation.cylinder(radius=hub_r, height=span, sections=64)
-    hub.apply_transform(trimesh.transformations.rotation_matrix(math.pi / 2.0, [1, 0, 0]))
-    hub.apply_translation([0.0, 0.0, neck_z1])
-    t_parts.append(hub)
-
-    # Subtle side mounting collars inside y = +-span/2
-    for sy in (-1.0, 1.0):
-        collar = trimesh.creation.cylinder(radius=hub_r * 1.05, height=0.012, sections=64)
-        collar.apply_transform(trimesh.transformations.rotation_matrix(math.pi / 2.0, [1, 0, 0]))
-        collar.apply_translation([0.0, sy * (0.5 * span - 0.006), neck_z1])
-        t_parts.append(collar)
-
-    t_mesh = trimesh.util.concatenate(t_parts)
-    t_mesh.process(validate=True)
-    t_mesh.export(STAND_MESH_DIR / "stand_t_mount.stl")
+def verify_stand_meshes() -> None:
+    """Assert all 4 CAD-exported stand STLs exist in assets/meshes/stand/."""
+    required = ("stand_casters.stl", "stand_xbase.stl", "stand_column.stl", "stand_t_mount.stl")
+    missing = [name for name in required if not (STAND_MESH_DIR / name).is_file()]
+    if missing:
+        raise FileNotFoundError(
+            f"Missing CAD stand STLs in {STAND_MESH_DIR}: {missing}. "
+            "Run scripts/import_stand_step.py first."
+        )
 
 
 def _prim_to_urdf_geom(prim: dict[str, Any]) -> str:
@@ -535,7 +463,7 @@ def _urdf_arm_xml(
     for clean in ["arm_base"] + [f"link_{i}" for i in range(1, 8)]:
         lk = arm.links[clean]
         lname = f"{s}_{clean}"
-        mat = "rokae_dark" if clean == "arm_base" else "rokae_shell"
+        mat = "rokae_base_shell" if clean == "arm_base" else "rokae_shell"
         ixx, ixy, ixz, iyy, iyz, izz = lk.inertia_urdf
         out.append(f'  <link name="{lname}">')
         out.append("    <visual>")
@@ -590,8 +518,12 @@ def _urdf_arm_xml(
 
 def _urdf_materials() -> str:
     return """  <material name="rokae_shell"><color rgba="0.84 0.85 0.87 1.0"/></material>
+  <material name="rokae_base_shell"><color rgba="0.78 0.79 0.81 1.0"/></material>
   <material name="rokae_dark"><color rgba="0.22 0.23 0.25 1.0"/></material>
-  <material name="stand_metal"><color rgba="0.64 0.66 0.68 1.0"/></material>"""
+  <material name="stand_base_metal"><color rgba="0.76 0.76 0.74 1.0"/></material>
+  <material name="stand_metal"><color rgba="0.70 0.70 0.69 1.0"/></material>
+  <material name="stand_torso_metal"><color rgba="0.74 0.74 0.72 1.0"/></material>
+  <material name="caster_dark"><color rgba="0.18 0.19 0.20 1.0"/></material>"""
 
 
 def write_urdfs(cfg: dict[str, Any], arms: dict[str, ArmSpec]) -> None:
@@ -635,8 +567,13 @@ def write_urdfs(cfg: dict[str, Any], arms: dict[str, ArmSpec]) -> None:
   <link name="stand_pedestal">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/stand/stand_casters.stl" scale="1 1 1"/></geometry>
+      <material name="caster_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry><mesh filename="../meshes/stand/stand_xbase.stl" scale="1 1 1"/></geometry>
-      <material name="stand_metal"/>
+      <material name="stand_base_metal"/>
     </visual>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -646,7 +583,7 @@ def write_urdfs(cfg: dict[str, Any], arms: dict[str, ArmSpec]) -> None:
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry><mesh filename="../meshes/stand/stand_t_mount.stl" scale="1 1 1"/></geometry>
-      <material name="stand_metal"/>
+      <material name="stand_torso_metal"/>
     </visual>
     <inertial>
       <origin xyz="0 0 {0.42 * sh:.6g}" rpy="0 0 0"/>
@@ -724,7 +661,7 @@ def _mj_arm_body_xml(
         f'fullinertia="{_fmt(_urdf_to_mj_fullinertia(base_lk.inertia_urdf), 8)}"/>'
     )
     lines.append(
-        f'{indent}  <geom name="{s}_arm_base_vis" class="visual" material="rokae_dark" '
+        f'{indent}  <geom name="{s}_arm_base_vis" class="visual" material="rokae_base_shell" '
         f'mesh="{s}_arm_base_mesh"/>'
     )
     for k, prim in enumerate(_link_collision_primitives("arm_base")):
@@ -836,6 +773,7 @@ def _mj_contacts_xml(arms_list: list[ArmSpec], include_stand: bool) -> str:
 
 def _write_mj_assets_xml(arms: dict[str, ArmSpec]) -> None:
     mesh_lines = [
+        '    <mesh name="stand_casters_mesh" file="stand/stand_casters.stl" scale="1 1 1"/>',
         '    <mesh name="stand_xbase_mesh" file="stand/stand_xbase.stl" scale="1 1 1"/>',
         '    <mesh name="stand_column_mesh" file="stand/stand_column.stl" scale="1 1 1"/>',
         '    <mesh name="stand_t_mount_mesh" file="stand/stand_t_mount.stl" scale="1 1 1"/>',
@@ -870,10 +808,13 @@ def _write_mj_assets_xml(arms: dict[str, ArmSpec]) -> None:
   </default>
   <asset>
     <material name="rokae_shell" rgba="0.84 0.85 0.87 1.0" specular="0.35" shininess="0.3"/>
+    <material name="rokae_base_shell" rgba="0.78 0.79 0.81 1.0" specular="0.35" shininess="0.32"/>
     <material name="rokae_dark" rgba="0.20 0.21 0.23 1.0" specular="0.3" shininess="0.25"/>
     <material name="rokae_orange" rgba="0.90 0.34 0.16 1.0" specular="0.25" shininess="0.2"/>
-    <material name="stand_metal" rgba="0.64 0.66 0.68 1.0" specular="0.45" shininess="0.35"/>
-    <material name="caster_dark" rgba="0.18 0.19 0.20 1.0" specular="0.1" shininess="0.1"/>
+    <material name="stand_base_metal" rgba="0.76 0.76 0.74 1.0" specular="0.38" shininess="0.38"/>
+    <material name="stand_metal" rgba="0.70 0.70 0.69 1.0" specular="0.40" shininess="0.36"/>
+    <material name="stand_torso_metal" rgba="0.74 0.74 0.72 1.0" specular="0.42" shininess="0.40"/>
+    <material name="caster_dark" rgba="0.18 0.19 0.20 1.0" specular="0.15" shininess="0.18"/>
 {chr(10).join(mesh_lines)}
   </asset>
 </mujocoinclude>
@@ -920,9 +861,10 @@ def _write_bimanual_mjcf_raw(
   <worldbody>
     <body name="stand_pedestal" pos="0 0 0" childclass="rokae_ar5">
       <inertial pos="0 0 {0.42 * sh:.6g}" mass="{stand_total_mass:.6g}" diaginertia="{col_ix:.6g} {col_iy:.6g} {col_iz:.6g}"/>
-      <geom name="stand_xbase_vis" class="visual" material="stand_metal" mesh="stand_xbase_mesh"/>
+      <geom name="stand_casters_vis" class="visual" material="caster_dark" mesh="stand_casters_mesh"/>
+      <geom name="stand_xbase_vis" class="visual" material="stand_base_metal" mesh="stand_xbase_mesh"/>
       <geom name="stand_column_vis" class="visual" material="stand_metal" mesh="stand_column_mesh"/>
-      <geom name="stand_t_mount_vis" class="visual" material="stand_metal" mesh="stand_t_mount_mesh"/>
+      <geom name="stand_t_mount_vis" class="visual" material="stand_torso_metal" mesh="stand_t_mount_mesh"/>
 {stand_cols}
       <site name="head_cam_site" pos="{_fmt(head_pos, 6)}" size="0.01" rgba="1.0 0.5 0.0 0.8" group="4"/>
       <camera name="head_cam" pos="{_fmt(head_pos, 6)}" xyaxes="{_fmt(head_xyaxes, 6)}" fovy="60"/>
@@ -1170,8 +1112,13 @@ ament_package()
     <link name="stand_pedestal">
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><mesh filename="package://rokae_ar5_bimanual_description/meshes/stand/stand_casters.stl" scale="1 1 1"/></geometry>
+        <material name="caster_dark"/>
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
         <geometry><mesh filename="package://rokae_ar5_bimanual_description/meshes/stand/stand_xbase.stl" scale="1 1 1"/></geometry>
-        <material name="stand_metal"/>
+        <material name="stand_base_metal"/>
       </visual>
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -1181,7 +1128,7 @@ ament_package()
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <geometry><mesh filename="package://rokae_ar5_bimanual_description/meshes/stand/stand_t_mount.stl" scale="1 1 1"/></geometry>
-        <material name="stand_metal"/>
+        <material name="stand_torso_metal"/>
       </visual>
       <inertial>
         <origin xyz="0 0 {0.42 * sh:.6g}" rpy="0 0 0"/>
@@ -1610,7 +1557,7 @@ def main() -> None:
         side: parse_upstream_arm(side, cfg["arms"][side]["upstream_model"])
         for side in ("left", "right")
     }
-    generate_stand_meshes(cfg["stand"])
+    verify_stand_meshes()
     write_urdfs(cfg, arms)
     keyframes = write_mjcf_files(cfg, arms)
     write_ros2_packages(cfg, arms, keyframes)

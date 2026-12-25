@@ -11,38 +11,38 @@
     <group name="right_arm"/>
   </group>
   <group_state name="home" group="left_arm">
-    <joint name="left_joint_1" value="0.461080"/>
-    <joint name="left_joint_2" value="0.911790"/>
-    <joint name="left_joint_3" value="0.045620"/>
-    <joint name="left_joint_4" value="1.764460"/>
-    <joint name="left_joint_5" value="1.575780"/>
-    <joint name="left_joint_6" value="0.031550"/>
-    <joint name="left_joint_7" value="-0.901270"/>
+    <joint name="left_joint_1" value="0.594880"/>
+    <joint name="left_joint_2" value="0.749960"/>
+    <joint name="left_joint_3" value="0.105620"/>
+    <joint name="left_joint_4" value="1.554200"/>
+    <joint name="left_joint_5" value="1.666870"/>
+    <joint name="left_joint_6" value="-0.142710"/>
+    <joint name="left_joint_7" value="-0.560230"/>
   </group_state>
   <group_state name="home" group="right_arm">
-    <joint name="right_joint_1" value="-0.461080"/>
-    <joint name="right_joint_2" value="0.911790"/>
-    <joint name="right_joint_3" value="-0.045620"/>
-    <joint name="right_joint_4" value="1.764460"/>
-    <joint name="right_joint_5" value="-1.575780"/>
-    <joint name="right_joint_6" value="0.031550"/>
-    <joint name="right_joint_7" value="0.901270"/>
+    <joint name="right_joint_1" value="-0.594880"/>
+    <joint name="right_joint_2" value="0.749960"/>
+    <joint name="right_joint_3" value="-0.105620"/>
+    <joint name="right_joint_4" value="1.554200"/>
+    <joint name="right_joint_5" value="-1.666870"/>
+    <joint name="right_joint_6" value="-0.142710"/>
+    <joint name="right_joint_7" value="0.560230"/>
   </group_state>
   <group_state name="home" group="dual_arms">
-    <joint name="left_joint_1" value="0.461080"/>
-    <joint name="left_joint_2" value="0.911790"/>
-    <joint name="left_joint_3" value="0.045620"/>
-    <joint name="left_joint_4" value="1.764460"/>
-    <joint name="left_joint_5" value="1.575780"/>
-    <joint name="left_joint_6" value="0.031550"/>
-    <joint name="left_joint_7" value="-0.901270"/>
-    <joint name="right_joint_1" value="-0.461080"/>
-    <joint name="right_joint_2" value="0.911790"/>
-    <joint name="right_joint_3" value="-0.045620"/>
-    <joint name="right_joint_4" value="1.764460"/>
-    <joint name="right_joint_5" value="-1.575780"/>
-    <joint name="right_joint_6" value="0.031550"/>
-    <joint name="right_joint_7" value="0.901270"/>
+    <joint name="left_joint_1" value="0.594880"/>
+    <joint name="left_joint_2" value="0.749960"/>
+    <joint name="left_joint_3" value="0.105620"/>
+    <joint name="left_joint_4" value="1.554200"/>
+    <joint name="left_joint_5" value="1.666870"/>
+    <joint name="left_joint_6" value="-0.142710"/>
+    <joint name="left_joint_7" value="-0.560230"/>
+    <joint name="right_joint_1" value="-0.594880"/>
+    <joint name="right_joint_2" value="0.749960"/>
+    <joint name="right_joint_3" value="-0.105620"/>
+    <joint name="right_joint_4" value="1.554200"/>
+    <joint name="right_joint_5" value="-1.666870"/>
+    <joint name="right_joint_6" value="-0.142710"/>
+    <joint name="right_joint_7" value="0.560230"/>
   </group_state>
   <group_state name="t_pose" group="dual_arms">
     <joint name="left_joint_1" value="0.000000"/>

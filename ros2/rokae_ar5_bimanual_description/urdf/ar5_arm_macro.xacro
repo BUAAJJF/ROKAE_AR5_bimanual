@@ -10,7 +10,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry><mesh filename="package://rokae_ar5_bimanual_description/meshes/AR5-5_07L-W4C4A2/AR5-5_07L-W4C4A2_base.stl" scale="0.001 0.001 0.001"/></geometry>
-      <material name="rokae_dark"/>
+      <material name="rokae_base_shell"/>
     </visual>
     <inertial>
       <origin xyz="0 0 0.045" rpy="0 0 0"/>
@@ -225,7 +225,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry><mesh filename="package://rokae_ar5_bimanual_description/meshes/AR5-5_07R-W4C4A2/AR5-5_07R-W4C4A2_base.stl" scale="0.001 0.001 0.001"/></geometry>
-      <material name="rokae_dark"/>
+      <material name="rokae_base_shell"/>
     </visual>
     <inertial>
       <origin xyz="0 0 0.045" rpy="0 0 0"/>

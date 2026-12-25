@@ -165,8 +165,8 @@ def main() -> None:
         {
             "model": studio_model,
             "keyframe": "photo_pose",
-            "eye": (-2.40, -0.65, 1.25),
-            "target": (0.0, 0.0, 0.88),
+            "eye": (-2.40, -0.65, 1.32),
+            "target": (0.0, 0.0, 0.92),
             "out": OUT_DIR / "photo_pose_back_view.png",
             "show_collision": False,
             "transparent_visuals": False,
@@ -175,8 +175,8 @@ def main() -> None:
         {
             "model": scene_model,
             "keyframe": "home",
-            "eye": (1.55, -1.15, 1.55),
-            "target": (0.28, 0.0, 0.95),
+            "eye": (1.55, -1.15, 1.60),
+            "target": (0.28, 0.0, 1.00),
             "out": OUT_DIR / "home_pose_front_3q.png",
             "show_collision": False,
             "transparent_visuals": False,
@@ -185,8 +185,8 @@ def main() -> None:
         {
             "model": scene_model,
             "keyframe": "t_pose",
-            "eye": (2.10, 0.0, 1.25),
-            "target": (0.0, 0.0, 1.05),
+            "eye": (2.10, 0.0, 1.33),
+            "target": (0.0, 0.0, 1.08),
             "out": OUT_DIR / "t_pose_front.png",
             "show_collision": False,
             "transparent_visuals": False,
@@ -195,12 +195,22 @@ def main() -> None:
         {
             "model": studio_model,
             "keyframe": "home",
-            "eye": (1.65, -1.28, 1.38),
-            "target": (0.10, 0.0, 0.80),
+            "eye": (1.70, -1.35, 1.45),
+            "target": (0.10, 0.0, 0.85),
             "out": OUT_DIR / "collision_geoms_view.png",
             "show_collision": True,
             "transparent_visuals": True,
             "show_sites": True,
+        },
+        {
+            "model": studio_model,
+            "keyframe": "t_pose",
+            "eye": (-0.42, -0.32, 1.42),
+            "target": (0.0, 0.0, 1.31),
+            "out": OUT_DIR / "shoulder_mount_closeup.png",
+            "show_collision": False,
+            "transparent_visuals": False,
+            "show_sites": False,
         },
     ]
 

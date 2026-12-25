@@ -1,4 +1,6 @@
 # ROKAE AR5 bimanual stand and mount parameters (single source of truth).
+# Exact stand dimensions extracted from the official Siemens NX STEP CAD:
+#   assets/cad/rokae_ar5_stand.stp (via scripts/import_stand_step.py).
 # Units: meters (m), radians (rad), kilograms (kg).
 # Edit any value and re-run:
 #   python scripts/build_assets.py
@@ -6,45 +8,55 @@
 robot_name: rokae_ar5_bimanual
 
 # World / base_link convention:
-#   +X: Front (manipulation workspace side)
-#   -X: Back  (cable exit side)
-#   +Y: Left
-#   -Y: Right
-#   +Z: Up (z = 0.0 is floor contact plane under caster wheels)
+#   +X: Front (manipulation workspace side; CAD +Y)
+#   -X: Back  (controller cabinet door / cable exit side; CAD -Y)
+#   +Y: Left  (CAD -X)
+#   -Y: Right (CAD +X)
+#   +Z: Up    (z = 0.0 is floor contact plane under caster wheels)
 
 arms:
   left:
     upstream_model: AR5-5_07L-W4C4A2
-    mount_xyz: [0.0, 0.12, 1.25]
+    # Exact CAD counterbore mounting face center (r = 56.50 mm matches AR5_base STL 1:1)
+    mount_xyz: [0.0, 0.015, 1.332263]
     # Rx(-pi/2): +Z_base -> +Y_world (Left), +X_base -> +X_world (Front), +Y_base -> -Z_world (Down)
     mount_rpy: [-1.5707963267948966, 0.0, 0.0]
   right:
     upstream_model: AR5-5_07R-W4C4A2
-    mount_xyz: [0.0, -0.12, 1.25]
+    # Exact CAD counterbore mounting face center (r = 56.50 mm matches AR5_base STL 1:1)
+    mount_xyz: [0.0, -0.015, 1.332263]
     # Rx(+pi/2): +Z_base -> -Y_world (Right), +X_base -> +X_world (Front), +Y_base -> +Z_world (Up)
     mount_rpy: [1.5707963267948966, 0.0, 0.0]
 
 stand:
-  shoulder_height: 1.25
-  shoulder_span: 0.24
-  caster_xy_offset: 0.28
-  caster_wheel_radius: 0.0375
-  caster_wheel_width: 0.028
-  xbase_plate_z_min: 0.075
-  xbase_plate_z_max: 0.095
-  xbase_disk_radius: 0.18
-  xbase_leg_width: 0.07
-  bell_z_min: 0.095
-  bell_z_max: 0.30
-  bell_bottom_radius: 0.14
+  shoulder_height: 1.332263
+  total_height: 1.407258
+  shoulder_span: 0.030
+  crown_half_width: 0.025
+  crown_radius: 0.075
+  caster_xy_offset: 0.3724
+  caster_height: 0.092
+  caster_radius: 0.055
+  xbase_plate_z_min: 0.092
+  xbase_plate_z_max: 0.112
+  xbase_hub_radius: 0.250
+  xbase_toe_xy: 0.392
+  xbase_toe_radius: 0.044
+  xbase_leg_width: 0.100
+  deck_radius: 0.230
+  deck_z_min: 0.112
+  deck_z_max: 0.127
+  cabinet_radius: 0.130
+  cabinet_z_min: 0.127
+  cabinet_z_max: 0.328
+  bell_z_min: 0.328
+  bell_z_max: 0.4573
   column_radius: 0.075
-  column_z_min: 0.30
-  column_z_max: 1.10
-  neck_z_min: 1.10
-  neck_z_max: 1.25
-  neck_radius: 0.060
-  t_hub_radius: 0.057
-  xbase_mass: 18.0
+  column_z_min: 0.4573
+  column_z_max: 1.0573
+  neck_z_min: 1.0573
+  neck_z_max: 1.275
+  xbase_mass: 22.0
   column_mass: 20.0
 
 mounts:
@@ -57,8 +69,8 @@ mounts:
   # Pre-reserved wrist RGB-D camera mount relative to {left,right}_link_7
   wrist_cam_mount_xyz: [0.0, 0.045, 0.075]
   wrist_cam_mount_rpy: [0.0, 0.0, 0.0]
-  # Pre-reserved head / chest camera mount relative to stand_pedestal (pitched down 30 deg toward +X)
-  head_cam_mount_xyz: [0.06, 0.0, 1.37]
+  # Pre-reserved head / chest camera mount relative to stand_pedestal (above 1.4073 m crown, pitched down 30 deg toward +X)
+  head_cam_mount_xyz: [0.06, 0.0, 1.47]
   head_cam_mount_rpy: [0.0, 0.5235987755982988, 0.0]
 
 scene:

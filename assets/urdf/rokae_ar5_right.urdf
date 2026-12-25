@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <robot name="rokae_ar5_right">
   <material name="rokae_shell"><color rgba="0.84 0.85 0.87 1.0"/></material>
+  <material name="rokae_base_shell"><color rgba="0.78 0.79 0.81 1.0"/></material>
   <material name="rokae_dark"><color rgba="0.22 0.23 0.25 1.0"/></material>
-  <material name="stand_metal"><color rgba="0.64 0.66 0.68 1.0"/></material>
+  <material name="stand_base_metal"><color rgba="0.76 0.76 0.74 1.0"/></material>
+  <material name="stand_metal"><color rgba="0.70 0.70 0.69 1.0"/></material>
+  <material name="stand_torso_metal"><color rgba="0.74 0.74 0.72 1.0"/></material>
+  <material name="caster_dark"><color rgba="0.18 0.19 0.20 1.0"/></material>
   <link name="base_link"/>
   <joint name="right_base_fixed" type="fixed">
     <parent link="base_link"/>
@@ -13,7 +17,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry><mesh filename="../meshes/AR5-5_07R-W4C4A2/AR5-5_07R-W4C4A2_base.stl" scale="0.001 0.001 0.001"/></geometry>
-      <material name="rokae_dark"/>
+      <material name="rokae_base_shell"/>
     </visual>
     <inertial>
       <origin xyz="0 0 0.045" rpy="0 0 0"/>

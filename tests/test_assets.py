@@ -318,14 +318,19 @@ def test_urdf_vs_mjcf_fk_parity_random_poses() -> None:
 def test_t_pose_home_symmetry_and_flexion_direction() -> None:
     model = mujoco.MjModel.from_xml_path(str(BIMANUAL_MJCF))
     data = mujoco.MjData(model)
+    stand_params = yaml.safe_load((REPO_ROOT / "config" / "stand_params.yaml").read_text(encoding="utf-8"))
+    left_mount = stand_params["arms"]["left"]["mount_xyz"]
+    right_mount = stand_params["arms"]["right"]["mount_xyz"]
+    # Official AR5 arm length from arm_base z=0 to TCP: 0.1745 + 0.314 + 0.272 + 0.097 = 0.8575 m
+    arm_reach = 0.8575
 
-    # t_pose exact span check.
+    # t_pose exact span check derived from stand_params.yaml.
     mujoco.mj_resetDataKeyframe(model, data, mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_KEY, "t_pose"))
     mujoco.mj_kinematics(model, data)
     left_t = data.site("left_tcp").xpos.copy()
     right_t = data.site("right_tcp").xpos.copy()
-    np.testing.assert_allclose(left_t, [0.0, 0.9775, 1.25], atol=1e-4)
-    np.testing.assert_allclose(right_t, [0.0, -0.9775, 1.25], atol=1e-4)
+    np.testing.assert_allclose(left_t, [left_mount[0], abs(left_mount[1]) + arm_reach, left_mount[2]], atol=1e-4)
+    np.testing.assert_allclose(right_t, [right_mount[0], -(abs(right_mount[1]) + arm_reach), right_mount[2]], atol=1e-4)
 
     # home sagittal mirror symmetry.
     mujoco.mj_resetDataKeyframe(model, data, mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_KEY, "home"))

@@ -8,49 +8,49 @@
       <body name="left_arm_base" pos="0 0 0" quat="1 0 0 0">
         <inertial pos="0 0 0.045" mass="0.8" fullinertia="0.0018 0.0018 0.0022 0 0 0"/>
         <geom name="left_arm_base_vis" class="visual" material="rokae_base_shell" mesh="left_arm_base_mesh"/>
-        <geom name="left_arm_base_col_0" class="collision" type="cylinder" fromto="0 0 0 0 0 0.104" size="0.056"/>
+        <geom name="left_arm_base_col_0" class="collision" type="cylinder" fromto="0 0 0 0 0 0.1032" size="0.0565"/>
         <body name="left_link_1" pos="0 0 0">
-          <inertial pos="1e-06 -0.000621 0.167909" mass="2.683" fullinertia="0.00493673 0.00452344 0.0043291 1.6e-06 1.98e-06 -2e-07"/>
+          <inertial pos="-0.000184 0.001568 0.172804" mass="2.166" fullinertia="0.00332249 0.00260904 0.00317691 3.2e-07 -4.8e-07 -1.486e-05"/>
           <joint name="left_joint_1" class="arm_large" axis="0 0 1" range="-3.1067 3.1067"/>
           <geom name="left_link_1_vis" class="visual" material="rokae_shell" mesh="left_link_1_mesh"/>
-          <geom name="left_link_1_col_0" class="collision" type="capsule" fromto="0 0 0.115 0 0 0.195" size="0.055"/>
+          <geom name="left_link_1_col_0" class="collision" type="capsule" fromto="0 0 0.125 0 0 0.195" size="0.055"/>
           <body name="left_link_2" pos="0 0 0.1745">
-            <inertial pos="-2e-05 -0.003081 0.102986" mass="2.3" fullinertia="0.01151906 0.00993335 0.00435237 2.46e-06 -5.5e-07 0.00082477"/>
+            <inertial pos="-1.7e-05 0.001795 0.106689" mass="1.903" fullinertia="0.00779803 0.00674819 0.00305507 2.48e-06 -2.26e-06 -0.00049283"/>
             <joint name="left_joint_2" class="arm_large" axis="0 1 0" range="-2.0944 2.0944"/>
             <geom name="left_link_2_vis" class="visual" material="rokae_shell" mesh="left_link_2_mesh"/>
             <geom name="left_link_2_col_0" class="collision" type="cylinder" fromto="0 -0.064 0 0 0.064 0" size="0.054"/>
-            <geom name="left_link_2_col_1" class="collision" type="capsule" fromto="0 0 0.02 0 0 0.185" size="0.05"/>
-            <body name="left_link_3" pos="0 0 0.314">
-              <inertial pos="0.007097 -0.000659 -0.016531" mass="1.862" fullinertia="0.00519681 0.00470446 0.00266752 1.208e-05 0.00035761 3.43e-05"/>
+            <geom name="left_link_2_col_1" class="collision" type="capsule" fromto="0 0 0.02 0 0 0.18" size="0.05"/>
+            <body name="left_link_3" pos="0 0 0.332">
+              <inertial pos="0.008227 -0.001273 -0.020611" mass="1.845" fullinertia="0.00641285 0.00591595 0.00276583 9.09e-06 0.00034765 -2.314e-05"/>
               <joint name="left_joint_3" class="arm_medium" axis="0 0 1" range="-3.1067 3.1067"/>
               <geom name="left_link_3_vis" class="visual" material="rokae_shell" mesh="left_link_3_mesh"/>
-              <geom name="left_link_3_col_0" class="collision" type="capsule" fromto="0 0 -0.13 0 0 0.02" size="0.048"/>
-              <body name="left_link_4" pos="0.01 0 0">
-                <inertial pos="-0.007826 -0.004207 0.073404" mass="1.234" fullinertia="0.0038959 0.00308657 0.00188364 -4.577e-05 -0.0001728 0.00046679"/>
+              <geom name="left_link_3_col_0" class="collision" type="capsule" fromto="0 0 -0.145 0 0 0.025" size="0.049"/>
+              <body name="left_link_4" pos="0.0105 0 0">
+                <inertial pos="-0.009242 -0.002172 0.084042" mass="1.037" fullinertia="0.00294639 0.00244447 0.00140961 -2.418e-05 -0.00012203 0.00022029"/>
                 <joint name="left_joint_4" class="arm_medium" axis="0 1 0" range="-1.0472 2.5307"/>
                 <geom name="left_link_4_vis" class="visual" material="rokae_shell" mesh="left_link_4_mesh"/>
-                <geom name="left_link_4_col_0" class="collision" type="cylinder" fromto="0 -0.058 0 0 0.058 0" size="0.045"/>
-                <geom name="left_link_4_col_1" class="collision" type="capsule" fromto="0 0 0.015 0 0 0.135" size="0.043"/>
-                <body name="left_link_5" pos="-0.01 0 0.272">
-                  <inertial pos="0.000284 0.001651 -0.084133" mass="1.329" fullinertia="0.00281562 0.00221084 0.00182169 1.782e-05 1.65e-05 2.1e-05"/>
+                <geom name="left_link_4_col_0" class="collision" type="cylinder" fromto="0 -0.059 0 0 0.059 0" size="0.046"/>
+                <geom name="left_link_4_col_1" class="collision" type="capsule" fromto="0 0 0.015 0 0 0.138" size="0.044"/>
+                <body name="left_link_5" pos="-0.0105 0 0.278">
+                  <inertial pos="-0.000756 0.000723 -0.086764" mass="1.279" fullinertia="0.00241349 0.00200246 0.00158693 -3.807e-05 -4.536e-05 6.623e-05"/>
                   <joint name="left_joint_5" class="arm_wrist" axis="0 0 1" range="-3.1067 3.1067"/>
                   <geom name="left_link_5_vis" class="visual" material="rokae_shell" mesh="left_link_5_mesh"/>
-                  <geom name="left_link_5_col_0" class="collision" type="capsule" fromto="0 0 -0.13 0 0 -0.01" size="0.044"/>
+                  <geom name="left_link_5_col_0" class="collision" type="capsule" fromto="0 0 -0.135 0 0 -0.01" size="0.045"/>
                   <body name="left_link_6" pos="0 0 0">
-                    <inertial pos="0.005406 0.000612 -3.9e-05" mass="0.93" fullinertia="0.00072078 0.00085153 0.00090205 -2.17e-06 1.08e-06 4.8e-07"/>
-                    <joint name="left_joint_6" class="arm_wrist" axis="0 1 0" range="-1.0472 1.0472"/>
+                    <inertial pos="-0.005104 0.000251 5.6e-05" mass="0.906" fullinertia="0.00061429 0.00074781 0.00075897 -8.8e-07 1.04e-06 -4.7e-07"/>
+                    <joint name="left_joint_6" class="arm_wrist" axis="0 1 0" range="-0.9599 0.9599"/>
                     <geom name="left_link_6_vis" class="visual" material="rokae_shell" mesh="left_link_6_mesh"/>
-                    <geom name="left_link_6_col_0" class="collision" type="sphere" pos="0 0 0" size="0.042"/>
+                    <geom name="left_link_6_col_0" class="collision" type="sphere" pos="0 0 0" size="0.043"/>
                     <body name="left_link_7" pos="0 0 0">
-                      <inertial pos="-0.00277 0.000316 0.054881" mass="0.33" fullinertia="0.00051942 0.00079132 0.00045886 -5.2e-07 3.721e-05 2.65e-06"/>
-                      <joint name="left_joint_7" class="arm_wrist" axis="1 0 0" range="-1.0472 1.0472"/>
+                      <inertial pos="-0.001562 -0.000366 0.05392" mass="0.33" fullinertia="0.00046062 0.00068652 0.00043943 2.69e-06 3.859e-05 -9.5e-07"/>
+                      <joint name="left_joint_7" class="arm_wrist" axis="1 0 0" range="-0.9599 0.9599"/>
                       <geom name="left_link_7_vis" class="visual" material="rokae_shell" mesh="left_link_7_mesh"/>
-                      <geom name="left_link_7_col_0" class="collision" type="cylinder" fromto="0 0 0 0 0 0.097" size="0.036"/>
+                      <geom name="left_link_7_col_0" class="collision" type="cylinder" fromto="0 0 0 0 0 0.09" size="0.036"/>
                       <geom name="left_link_7_col_1" class="collision" type="cylinder" fromto="-0.05 0 0 0.05 0 0" size="0.032"/>
-                      <site name="left_tcp" pos="0 0 0.097" quat="1 0 0 0" size="0.008" rgba="0.1 0.9 0.2 0.9" group="4"/>
-                      <site name="left_eef_mount" pos="0 0 0.097" quat="1 0 0 0" size="0.006" rgba="0.2 0.6 1.0 0.7" group="4"/>
-                      <site name="left_wrist_cam_site" pos="0 0.045 0.075" quat="1 0 0 0" size="0.005" rgba="1.0 0.5 0.0 0.8" group="4"/>
-                      <camera name="left_wrist_cam" pos="0 0.045 0.075" xyaxes="0 -1 0 -1 0 0" fovy="58"/>
+                      <site name="left_tcp" pos="0 0 0.09" quat="1 0 0 0" size="0.008" rgba="0.1 0.9 0.2 0.9" group="4"/>
+                      <site name="left_eef_mount" pos="0 0 0.09" quat="1 0 0 0" size="0.006" rgba="0.2 0.6 1.0 0.7" group="4"/>
+                      <site name="left_wrist_cam_site" pos="0 0.045 0.068" quat="1 0 0 0" size="0.005" rgba="1.0 0.5 0.0 0.8" group="4"/>
+                      <camera name="left_wrist_cam" pos="0 0.045 0.068" xyaxes="0 -1 0 -1 0 0" fovy="58"/>
                     </body>
                   </body>
                 </body>
@@ -94,8 +94,8 @@
     <position name="left_joint_3_ctrl" joint="left_joint_3" kp="300.0" kv="30.0" ctrllimited="true" ctrlrange="-3.1067 3.1067" forcelimited="true" forcerange="-66 66"/>
     <position name="left_joint_4_ctrl" joint="left_joint_4" kp="300.0" kv="30.0" ctrllimited="true" ctrlrange="-1.0472 2.5307" forcelimited="true" forcerange="-66 66"/>
     <position name="left_joint_5_ctrl" joint="left_joint_5" kp="120.0" kv="12.0" ctrllimited="true" ctrlrange="-3.1067 3.1067" forcelimited="true" forcerange="-19 19"/>
-    <position name="left_joint_6_ctrl" joint="left_joint_6" kp="120.0" kv="12.0" ctrllimited="true" ctrlrange="-1.0472 1.0472" forcelimited="true" forcerange="-19 19"/>
-    <position name="left_joint_7_ctrl" joint="left_joint_7" kp="120.0" kv="12.0" ctrllimited="true" ctrlrange="-1.0472 1.0472" forcelimited="true" forcerange="-19 19"/>
+    <position name="left_joint_6_ctrl" joint="left_joint_6" kp="120.0" kv="12.0" ctrllimited="true" ctrlrange="-0.9599 0.9599" forcelimited="true" forcerange="-19 19"/>
+    <position name="left_joint_7_ctrl" joint="left_joint_7" kp="120.0" kv="12.0" ctrllimited="true" ctrlrange="-0.9599 0.9599" forcelimited="true" forcerange="-19 19"/>
   </actuator>
   <sensor>
     <jointpos name="left_jpos_1" joint="left_joint_1"/>
@@ -125,7 +125,7 @@
     <framequat name="left_tcp_quat" objtype="site" objname="left_tcp"/>
   </sensor>
   <keyframe>
-    <key name="home" qpos="0.59488 0.74996 0.10562 1.5542 1.66687 -0.14271 -0.56023" ctrl="0.59488 0.74996 0.10562 1.5542 1.66687 -0.14271 -0.56023"/>
+    <key name="home" qpos="0.60931 0.74563 0.07902 1.61058 1.68503 -0.11971 -0.61025" ctrl="0.60931 0.74563 0.07902 1.61058 1.68503 -0.11971 -0.61025"/>
     <key name="t_pose" qpos="0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0 0"/>
     <key name="photo_pose" qpos="-1.5708 0 0 1.5708 0 1.0472 0" ctrl="-1.5708 0 0 1.5708 0 1.0472 0"/>
   </keyframe>

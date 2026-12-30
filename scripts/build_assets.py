@@ -17,6 +17,7 @@ Writes:
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -133,9 +134,14 @@ def _cyl_inertia(mass: float, r: float, h: float) -> tuple[float, float, float]:
 
 def _clean_link_name(upstream_model: str, raw_name: str) -> str:
     prefix = f"{upstream_model}_"
-    if not raw_name.startswith(prefix):
-        raise ValueError(f"Unexpected link name {raw_name!r} for model {upstream_model!r}")
-    suffix = raw_name[len(prefix) :]
+    if raw_name.startswith(prefix):
+        suffix = raw_name[len(prefix) :]
+    else:
+        # Handle legacy SRDF link names (e.g., AR5-5_07L-W4C4A2_link1) sharing the 7-DOF topology.
+        m_srdf = re.search(r"_(base|link\d+)$", raw_name)
+        if not m_srdf:
+            raise ValueError(f"Unexpected link name {raw_name!r} for model {upstream_model!r}")
+        suffix = m_srdf.group(1)
     if suffix == "base":
         return "arm_base"
     if suffix.startswith("link") and suffix[4:].isdigit():
@@ -144,7 +150,14 @@ def _clean_link_name(upstream_model: str, raw_name: str) -> str:
 
 
 def parse_upstream_arm(side: str, upstream_model: str) -> ArmSpec:
-    urdf_path = UPSTREAM_DIR / f"{upstream_model}.urdf.xacro"
+    urdf_plain = UPSTREAM_DIR / f"{upstream_model}.urdf"
+    urdf_xacro = UPSTREAM_DIR / f"{upstream_model}.urdf.xacro"
+    if urdf_plain.is_file():
+        urdf_path = urdf_plain
+    elif urdf_xacro.is_file():
+        urdf_path = urdf_xacro
+    else:
+        raise FileNotFoundError(f"Missing upstream URDF for {upstream_model}: {urdf_plain} / {urdf_xacro}")
     srdf_name = "xMateAR5L.srdf" if side == "left" else "xMateAR5R.srdf"
     srdf_path = UPSTREAM_DIR / srdf_name
 
@@ -152,7 +165,7 @@ def parse_upstream_arm(side: str, upstream_model: str) -> ArmSpec:
     links: dict[str, LinkSpec] = {}
     for lk in root.findall("link"):
         raw = lk.attrib["name"]
-        if raw == "world" or raw.endswith("_tcp"):
+        if raw == "world" or raw.endswith("_tcp") or raw.endswith("_flan_link"):
             continue
         clean = _clean_link_name(upstream_model, raw)
         suffix = raw[len(upstream_model) + 1 :]
@@ -195,7 +208,10 @@ def parse_upstream_arm(side: str, upstream_model: str) -> ArmSpec:
         if j.attrib["type"] != "revolute":
             continue
         jname = j.attrib["name"]
-        idx = int(jname.replace("joint", ""))
+        m_idx = re.search(r"joint_?(\d+)$", jname)
+        if not m_idx:
+            raise ValueError(f"Cannot parse joint index from {jname!r}")
+        idx = int(m_idx.group(1))
         parent_clean = _clean_link_name(upstream_model, j.find("parent").attrib["link"])
         child_clean = _clean_link_name(upstream_model, j.find("child").attrib["link"])
         origin = j.find("origin")
@@ -239,39 +255,30 @@ def parse_upstream_arm(side: str, upstream_model: str) -> ArmSpec:
 
 
 def _link_collision_primitives(clean_link: str) -> list[dict[str, Any]]:
-    """Tightly fitted collision primitives in link-local frame (from measured STL bounds)."""
-    # Measured bounds (both L/R share symmetric envelopes within +-0.004 m Y offset):
-    #   arm_base: z=[0, 0.104], r~0.056
-    #   link_1:   z=[0.093, 0.232], r~0.056
-    #   link_2:   z=[-0.057, 0.189], y=[-0.070, 0.070]
-    #   link_3:   z=[-0.135, 0.048], r~0.050
-    #   link_4:   z=[-0.047, 0.137], y=[-0.065, 0.065]
-    #   link_5:   z=[-0.137, 0.019], r~0.046
-    #   link_6:   r~0.044 sphere
-    #   link_7:   z=[-0.029, 0.097], x=[-0.058, 0.058], y=[-0.035, 0.035]
+    """Tightly fitted collision primitives in link-local frame (from measured AR5-5_08 STL bounds)."""
     if clean_link == "arm_base":
-        return [{"type": "cylinder", "fromto": (0.0, 0.0, 0.0, 0.0, 0.0, 0.104), "radius": 0.056}]
+        return [{"type": "cylinder", "fromto": (0.0, 0.0, 0.0, 0.0, 0.0, 0.1032), "radius": 0.0565}]
     if clean_link == "link_1":
-        return [{"type": "capsule", "fromto": (0.0, 0.0, 0.115, 0.0, 0.0, 0.195), "radius": 0.055}]
+        return [{"type": "capsule", "fromto": (0.0, 0.0, 0.125, 0.0, 0.0, 0.195), "radius": 0.055}]
     if clean_link == "link_2":
         return [
             {"type": "cylinder", "fromto": (0.0, -0.064, 0.0, 0.0, 0.064, 0.0), "radius": 0.054},
-            {"type": "capsule", "fromto": (0.0, 0.0, 0.02, 0.0, 0.0, 0.185), "radius": 0.050},
+            {"type": "capsule", "fromto": (0.0, 0.0, 0.02, 0.0, 0.0, 0.180), "radius": 0.050},
         ]
     if clean_link == "link_3":
-        return [{"type": "capsule", "fromto": (0.0, 0.0, -0.130, 0.0, 0.0, 0.020), "radius": 0.048}]
+        return [{"type": "capsule", "fromto": (0.0, 0.0, -0.145, 0.0, 0.0, 0.025), "radius": 0.049}]
     if clean_link == "link_4":
         return [
-            {"type": "cylinder", "fromto": (0.0, -0.058, 0.0, 0.0, 0.058, 0.0), "radius": 0.045},
-            {"type": "capsule", "fromto": (0.0, 0.0, 0.015, 0.0, 0.0, 0.135), "radius": 0.043},
+            {"type": "cylinder", "fromto": (0.0, -0.059, 0.0, 0.0, 0.059, 0.0), "radius": 0.046},
+            {"type": "capsule", "fromto": (0.0, 0.0, 0.015, 0.0, 0.0, 0.138), "radius": 0.044},
         ]
     if clean_link == "link_5":
-        return [{"type": "capsule", "fromto": (0.0, 0.0, -0.130, 0.0, 0.0, -0.010), "radius": 0.044}]
+        return [{"type": "capsule", "fromto": (0.0, 0.0, -0.135, 0.0, 0.0, -0.010), "radius": 0.045}]
     if clean_link == "link_6":
-        return [{"type": "sphere", "pos": (0.0, 0.0, 0.0), "radius": 0.042}]
+        return [{"type": "sphere", "pos": (0.0, 0.0, 0.0), "radius": 0.043}]
     if clean_link == "link_7":
         return [
-            {"type": "cylinder", "fromto": (0.0, 0.0, 0.0, 0.0, 0.0, 0.097), "radius": 0.036},
+            {"type": "cylinder", "fromto": (0.0, 0.0, 0.0, 0.0, 0.0, 0.090), "radius": 0.036},
             {"type": "cylinder", "fromto": (-0.050, 0.0, 0.0, 0.050, 0.0, 0.0), "radius": 0.032},
         ]
     raise ValueError(f"No collision primitive defined for {clean_link}")

@@ -216,7 +216,7 @@ def test_bimanual_moving_arm_mass_and_urdf_inertia_pd() -> None:
         float(model.body_mass[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, name)])
         for name in ALL_MOVING_LINKS
     )
-    assert abs(moving_mass - 21.337) < 1e-3, f"Unexpected moving mass: {moving_mass:.6f} kg"
+    assert abs(moving_mass - 18.932) < 1e-3, f"Unexpected moving mass: {moving_mass:.6f} kg"
 
     urdf = _parse_urdf(BIMANUAL_URDF)
     for lname, mat in urdf["link_inertias"].items():
@@ -321,8 +321,8 @@ def test_t_pose_home_symmetry_and_flexion_direction() -> None:
     stand_params = yaml.safe_load((REPO_ROOT / "config" / "stand_params.yaml").read_text(encoding="utf-8"))
     left_mount = stand_params["arms"]["left"]["mount_xyz"]
     right_mount = stand_params["arms"]["right"]["mount_xyz"]
-    # Official AR5 arm length from arm_base z=0 to TCP: 0.1745 + 0.314 + 0.272 + 0.097 = 0.8575 m
-    arm_reach = 0.8575
+    # Official AR5-5_08 arm length from arm_base z=0 to TCP: 0.1745 + 0.332 + 0.278 + 0.090 = 0.8745 m
+    arm_reach = 0.8745
 
     # t_pose exact span check derived from stand_params.yaml.
     mujoco.mj_resetDataKeyframe(model, data, mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_KEY, "t_pose"))

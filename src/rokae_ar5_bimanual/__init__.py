@@ -35,6 +35,11 @@ def bimanual_urdf_path() -> Path:
   return ASSETS_DIR / "urdf" / "rokae_ar5_bimanual.urdf"
 
 
+def curobo_config_path() -> Path:
+  """Return the path to the bimanual cuRobo robot configuration YAML."""
+  return REPO_ROOT / "config" / "curobo" / "rokae_ar5_bimanual.yml"
+
+
 __all__ = [
   "REPO_ROOT",
   "ASSETS_DIR",
@@ -46,4 +51,5 @@ __all__ = [
   "right_mjcf_path",
   "scene_mjcf_path",
   "bimanual_urdf_path",
+  "curobo_config_path",
 ]

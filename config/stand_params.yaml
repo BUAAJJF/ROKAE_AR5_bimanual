@@ -16,13 +16,13 @@ robot_name: rokae_ar5_bimanual
 
 arms:
   left:
-    upstream_model: AR5-5_07L-W4C4A2
+    upstream_model: AR5-5_08L-W4C4A6-ZY2
     # Exact CAD counterbore mounting face center (r = 56.50 mm matches AR5_base STL 1:1)
     mount_xyz: [0.0, 0.015, 1.332263]
     # Rx(-pi/2): +Z_base -> +Y_world (Left), +X_base -> +X_world (Front), +Y_base -> -Z_world (Down)
     mount_rpy: [-1.5707963267948966, 0.0, 0.0]
   right:
-    upstream_model: AR5-5_07R-W4C4A2
+    upstream_model: AR5-5_08R-W4C4A6-ZY2
     # Exact CAD counterbore mounting face center (r = 56.50 mm matches AR5_base STL 1:1)
     mount_xyz: [0.0, -0.015, 1.332263]
     # Rx(+pi/2): +Z_base -> -Y_world (Right), +X_base -> +X_world (Front), +Y_base -> +Z_world (Up)
@@ -61,13 +61,13 @@ stand:
 
 mounts:
   # Bare flange tool center point relative to {left,right}_link_7
-  tcp_offset_xyz: [0.0, 0.0, 0.097]
+  tcp_offset_xyz: [0.0, 0.0, 0.090]
   tcp_offset_rpy: [0.0, 0.0, 0.0]
   # Pre-reserved gripper / dexterous hand mount flange relative to {left,right}_link_7
-  eef_mount_xyz: [0.0, 0.0, 0.097]
+  eef_mount_xyz: [0.0, 0.0, 0.090]
   eef_mount_rpy: [0.0, 0.0, 0.0]
   # Pre-reserved wrist RGB-D camera mount relative to {left,right}_link_7
-  wrist_cam_mount_xyz: [0.0, 0.045, 0.075]
+  wrist_cam_mount_xyz: [0.0, 0.045, 0.068]
   wrist_cam_mount_rpy: [0.0, 0.0, 0.0]
   # Pre-reserved head / chest camera mount relative to stand_pedestal (above 1.4073 m crown, pitched down 30 deg toward +X)
   head_cam_mount_xyz: [0.06, 0.0, 1.47]

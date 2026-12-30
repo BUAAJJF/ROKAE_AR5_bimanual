@@ -1,6 +1,6 @@
 # ROKAE AR5 Bimanual
 
-Unified asset pipeline, `mjlab` RL task (`RokaeAR5-BimanualReach`), and ROS 2 Humble description / MoveIt 2 packages for the dual-arm ROKAE AR5 (`AR5-5_07L-W4C4A2` + `AR5-5_07R-W4C4A2`) platform mounted on the official Siemens NX CAD mobile stand.
+Unified asset pipeline, `mjlab` RL task (`RokaeAR5-BimanualReach`), and ROS 2 Humble description / MoveIt 2 packages for the dual-arm ROKAE AR5 (`AR5-5_08L-W4C4A6-ZY2` + `AR5-5_08R-W4C4A6-ZY2`) platform mounted on the official Siemens NX CAD mobile stand.
 
 ## Stand CAD Dimensions (Official STEP)
 
@@ -8,7 +8,7 @@ Source CAD: `assets/cad/rokae_ar5_stand.stp` (exported to meter-scale STLs in `a
 
 - Total stand height: `1.4073 m`
 - Dual-arm shoulder axis height: `1.3323 m`
-- Left / Right arm counterbore mounting faces: `[0.0, ±0.015, 1.332263] m` (30 mm span; `t_pose` TCP at `[0.0, ±0.8725, 1.3323] m`)
+- Left / Right arm counterbore mounting faces: `[0.0, ±0.015, 1.332263] m` (30 mm span; `t_pose` TCP at `[0.0, ±0.8895, 1.3323] m`)
 - X-base footprint: `873.8 × 873.8 mm`, plate height `92.0–112.0 mm`
 
 ## Directory Layout
@@ -18,7 +18,7 @@ Source CAD: `assets/cad/rokae_ar5_stand.stp` (exported to meter-scale STLs in `a
 - `scripts/import_stand_step.py`: Converts `rokae_ar5_stand.stp` into 4 Robot-frame STLs (`stand_casters.stl`, `stand_xbase.stl`, `stand_column.stl`, `stand_t_mount.stl`).
 - `scripts/build_assets.py`: Regenerates MJCF models, URDFs, and ROS 2 assets from `config/stand_params.yaml`.
 - `scripts/preview_render.py`: Offscreen renderer producing preview PNGs in `assets/previews/`.
-- `assets/meshes/`: Upstream arm STLs (`AR5-5_07L-W4C4A2`, `AR5-5_07R-W4C4A2`) and generated stand STLs.
+- `assets/meshes/`: Upstream arm STLs (`AR5-5_08L-W4C4A6-ZY2`, `AR5-5_08R-W4C4A6-ZY2`) and generated stand STLs.
 - `assets/mjcf/`: `rokae_ar5_bimanual.xml`, `rokae_ar5_left.xml`, `rokae_ar5_right.xml`, `assets.xml`, `scene_bimanual.xml`.
 - `assets/urdf/`: Compiled URDFs and upstream reference xacro/SRDF files.
 - `src/rokae_ar5_bimanual/`: Python package exposing asset paths, `robot_cfg.py`, `tasks/bimanual_reach/`, `train.py`, and `play.py`.
